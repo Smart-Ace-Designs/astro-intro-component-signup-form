@@ -27,7 +27,9 @@ const { title = "Astro", description = "An Astro website." } = Astro.props;
     <Font cssVariable="--font-poppins" preload />
     <ClientRouter />
   </head>
-  <body>
+  <body
+    class="bg-[url('../assets/bg-intro-mobile.png')] md:bg-[url('../assets/bg-intro-desktop.png')]"
+  >
     <slot />
   </body>
 </html>
