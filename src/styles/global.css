@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+}
+
+@theme {
+  /* -------Colors------- */
+
+  /* --Primary */
+  --color-theme-red-400: hsl(0, 100%, 74%);
+  --color-theme-green-400: hsl(154, 59%, 51%);
+
+  /* --Accent */
+  --color-theme-purple-700: hsl(248, 32%, 49%);
+
+  /* --Neutral */
+  --color-theme-gray-900: hsl(249, 10%, 26%);
+  --color-theme-purple-350: hsl(246, 25%, 77%);
+}
