@@ -5,10 +5,19 @@ export const server = {
   register: defineAction({
     accept: "form",
     input: z.object({
-      firstname: z.string().trim().min(1, "First Name cannot be empty"),
-      lastName: z.string().trim().min(1, "Last Name cannot be empty"),
-      email: z.email("Looks like this is not an email"),
-      password: z.string().min(1, "Password cannot be empty"),
+      firstName: z
+        .string({ error: "First Name cannot be empty" })
+        .trim()
+        .min(1, "First Name cannot be empty"),
+      lastName: z
+        .string({ error: "Last Name cannot be empty" })
+        .trim()
+        .min(1, "Last Name cannot be empty"),
+      email: z
+        .string({ error: "Looks like this is not an email" })
+        .trim()
+        .pipe(z.email({ error: "Looks like this is not an email" })),
+      password: z.string({ error: "Password cannot be empty" }).min(1, "Password cannot be empty"),
     }),
     handler: async (input) => {
       return { success: true, email: input.email };

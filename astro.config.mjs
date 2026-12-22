@@ -26,7 +26,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       cssVariable: "--font-poppins",
       weights: [400, 500, 600, 700],
-      styles: ["normal"],
+      styles: ["italic", "normal"],
     },
   ],
 });

@@ -35,21 +35,35 @@ import MainLayout from "@/layouts/MainLayout.astro";
               <label for="first-name" class="sr-only">First Name</label>
               <input
                 type="text"
-                name="first-name"
+                name="firstName"
                 id="first-name"
                 placeholder="First Name"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                required
+                aria-describedby="first-name-error"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
               />
+              <p
+                id="first-name-error"
+                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+              >
+              </p>
             </div>
             <div>
               <label for="last-name" class="sr-only">Last Name</label>
               <input
                 type="text"
-                name="last-name"
+                name="lastName"
                 id="last-name"
                 placeholder="Last Name"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                required
+                aria-describedby="last-name-error"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
               />
+              <p
+                id="last-name-error"
+                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+              >
+              </p>
             </div>
             <div>
               <label for="email" class="sr-only">Email Address</label>
@@ -58,8 +72,15 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 name="email"
                 id="email"
                 placeholder="Email Address"
+                required
+                aria-describedby="email-error"
                 class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
               />
+              <p
+                id="email-error"
+                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+              >
+              </p>
             </div>
             <div>
               <label for="password" class="sr-only">Password</label>
@@ -68,12 +89,19 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 name="password"
                 id="password"
                 placeholder="Password"
+                required
+                aria-describedby="password-error"
                 class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
               />
+              <p
+                id="password-error"
+                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+              >
+              </p>
             </div>
             <button
               type="submit"
-              class="rounded-sm bg-theme-green-400 py-3.75 text-[0.9375rem] font-medium tracking-wider text-white uppercase shadow-theme-button"
+              class="cursor-pointer rounded-sm bg-theme-green-400 py-3.75 text-[0.9375rem] font-medium tracking-wider text-white uppercase shadow-theme-button"
               >Claim your free trial</button
             >
           </div>
@@ -88,3 +116,32 @@ import MainLayout from "@/layouts/MainLayout.astro";
     </section>
   </main>
 </MainLayout>
+
+<script>
+  import { actions, isInputError } from "astro:actions";
+
+  const form = document.querySelector("form");
+  const firstNameError = document.querySelector("#first-name-error") as HTMLInputElement;
+  const lastNameError = document.querySelector("#last-name-error") as HTMLInputElement;
+  const emailError = document.querySelector("#email-error") as HTMLInputElement;
+  const passwordError = document.querySelector("#password-error") as HTMLInputElement;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const { error } = await actions.register(formData);
+    if (isInputError(error)) {
+      firstNameError.textContent = error.fields.firstName?.join(", ") ?? "";
+      lastNameError.textContent = error.fields.lastName?.join(", ") ?? "";
+      emailError.textContent = error.fields.email?.join(", ") ?? "";
+      passwordError.textContent = error.fields.password?.join(", ") ?? "";
+    } else {
+      firstNameError.textContent = "";
+      lastNameError.textContent = "";
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      form.reset();
+    }
+  });
+</script>
