@@ -39,12 +39,13 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 id="first-name"
                 placeholder="First Name"
                 required
-                aria-describedby="first-name-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                aria-describedby="firstName-error"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 aria-invalid:border-theme-red-400 xl:pl-10"
               />
               <p
-                id="first-name-error"
+                id="firstName-error"
                 class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+                hidden
               >
               </p>
             </div>
@@ -56,12 +57,13 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 id="last-name"
                 placeholder="Last Name"
                 required
-                aria-describedby="last-name-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                aria-describedby="lastName-error"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 aria-invalid:border-theme-red-400 xl:pl-10"
               />
               <p
-                id="last-name-error"
+                id="lastName-error"
                 class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+                hidden
               >
               </p>
             </div>
@@ -74,11 +76,12 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 placeholder="Email Address"
                 required
                 aria-describedby="email-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 aria-invalid:border-theme-red-400 xl:pl-10"
               />
               <p
                 id="email-error"
                 class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+                hidden
               >
               </p>
             </div>
@@ -91,11 +94,12 @@ import MainLayout from "@/layouts/MainLayout.astro";
                 placeholder="Password"
                 required
                 aria-describedby="password-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 xl:pl-10"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[0.875rem] placeholder:font-semibold placeholder:text-theme-gray-900/75 aria-invalid:border-theme-red-400 xl:pl-10"
               />
               <p
                 id="password-error"
                 class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+                hidden
               >
               </p>
             </div>
@@ -120,27 +124,44 @@ import MainLayout from "@/layouts/MainLayout.astro";
 <script>
   import { actions, isInputError } from "astro:actions";
 
-  const form = document.querySelector("form");
-  const firstNameError = document.querySelector("#first-name-error") as HTMLInputElement;
-  const lastNameError = document.querySelector("#last-name-error") as HTMLInputElement;
-  const emailError = document.querySelector("#email-error") as HTMLInputElement;
-  const passwordError = document.querySelector("#password-error") as HTMLInputElement;
+  const form = document.querySelector("form") as HTMLFormElement;
+  const fields = ["firstName", "lastName", "email", "password"] as const;
+
+  function renderFieldErrors(fieldErrors: Record<string, string[] | undefined> = {}) {
+    let firstInvalidInput: HTMLInputElement | null = null;
+
+    for (const name of fields) {
+      const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+      const errorEl = document.getElementById(`${name}-error`);
+      const message = fieldErrors[name]?.join(", ") ?? "";
+      const hasError = Boolean(message);
+
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = !hasError;
+      }
+
+      if (input) {
+        input.setAttribute("aria-invalid", String(hasError));
+        if (hasError && !firstInvalidInput) {
+          firstInvalidInput = input;
+        }
+      }
+    }
+
+    firstInvalidInput?.focus();
+  }
 
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const formData = new FormData(form);
     const { error } = await actions.register(formData);
+
     if (isInputError(error)) {
-      firstNameError.textContent = error.fields.firstName?.join(", ") ?? "";
-      lastNameError.textContent = error.fields.lastName?.join(", ") ?? "";
-      emailError.textContent = error.fields.email?.join(", ") ?? "";
-      passwordError.textContent = error.fields.password?.join(", ") ?? "";
+      renderFieldErrors(error.fields);
     } else {
-      firstNameError.textContent = "";
-      lastNameError.textContent = "";
-      emailError.textContent = "";
-      passwordError.textContent = "";
+      renderFieldErrors();
       form.reset();
     }
   });
