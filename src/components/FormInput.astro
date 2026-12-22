@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: "text" | "email" | "password";
+  placeholder?: string;
+}
+
+const { id, name, label, type = "text", placeholder } = Astro.props;
+---
+
+<div>
+  <label for={id} class="sr-only">{label}</label>
+  <input
+    {id}
+    {name}
+    {type}
+    {placeholder}
+    aria-describedby={`${id}-error`}
+    required
+    class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
+  />
+  <p
+    id={`${id}-error`}
+    class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
+    hidden
+  >
+  </p>
+</div>

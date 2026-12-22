@@ -1,5 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import FormInput from "@/components/FormInput.astro";
 ---
 
 <MainLayout
@@ -8,15 +9,11 @@ import MainLayout from "@/layouts/MainLayout.astro";
 >
   <main class="px-6 py-23 text-center text-white xl:px-40 xl:py-30 xl:text-left">
     <section class="mx-auto flex max-w-150 flex-col xl:max-w-278 xl:flex-row xl:gap-x-3">
-      <div
-        class="mb-15.5 space-y-5.5 sm:mb-4 xl:mb-0 xl:flex xl:max-w-140 xl:flex-col xl:justify-center"
-      >
-        <h1 class="text-[1.6875rem] leading-9 font-bold xl:text-5xl xl:leading-14">
-          Learn to code by watching others
-        </h1>
+      <div class="mb-15.5 space-y-5.5 sm:mb-4 xl:mb-0 xl:flex xl:max-w-140 xl:flex-col xl:justify-center">
+        <h1 class="text-[1.6875rem] leading-9 font-bold xl:text-5xl xl:leading-14">Learn to code by watching others</h1>
         <p class="leading-6.5">
-          See how experienced developers solve problems in real-time. Watching scripted tutorials is
-          great, but understanding how developers think is invaluable.
+          See how experienced developers solve problems in real-time. Watching scripted tutorials is great, but
+          understanding how developers think is invaluable.
         </p>
       </div>
       <div class="xl:flex xl:w-full xl:flex-col xl:justify-between">
@@ -26,83 +23,13 @@ import MainLayout from "@/layouts/MainLayout.astro";
           <strong class="font-semibold">Try it free 7 days</strong>
           <span class="text-white/75"> then $20/mo. thereafter</span>
         </p>
-        <form
-          class="rounded-xl bg-white p-6.5 text-theme-gray-900 shadow-theme-container xl:p-10"
-          novalidate
-        >
+        <form class="rounded-xl bg-white p-6.5 text-theme-gray-900 shadow-theme-container xl:p-10" novalidate>
           <div class="mb-3 flex flex-col gap-y-4 xl:mb-4 xl:gap-y-5">
-            <div>
-              <label for="first-name" class="sr-only">First Name</label>
-              <input
-                type="text"
-                name="firstName"
-                id="first-name"
-                placeholder="First Name"
-                required
-                aria-describedby="firstName-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
-              />
-              <p
-                id="firstName-error"
-                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
-                hidden
-              >
-              </p>
-            </div>
-            <div>
-              <label for="last-name" class="sr-only">Last Name</label>
-              <input
-                type="text"
-                name="lastName"
-                id="last-name"
-                placeholder="Last Name"
-                required
-                aria-describedby="lastName-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
-              />
-              <p
-                id="lastName-error"
-                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
-                hidden
-              >
-              </p>
-            </div>
-            <div>
-              <label for="email" class="sr-only">Email Address</label>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="Email Address"
-                required
-                aria-describedby="email-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
-              />
-              <p
-                id="email-error"
-                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
-                hidden
-              >
-              </p>
-            </div>
-            <div>
-              <label for="password" class="sr-only">Password</label>
-              <input
-                type="password"
-                name="password"
-                id="password"
-                placeholder="Password"
-                required
-                aria-describedby="password-error"
-                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
-              />
-              <p
-                id="password-error"
-                class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
-                hidden
-              >
-              </p>
-            </div>
+            <FormInput id="firstName" name="firstName" label="First Name" placeholder="First Name" />
+            <FormInput id="lastName" name="lastName" label="Last Name" placeholder="Last Name" />
+            <FormInput id="email" name="email" type="email" label="Email Address" placeholder="Email Address" />
+            <FormInput id="password" name="password" type="password" label="Password" placeholder="Password" />
+
             <button
               type="submit"
               class="cursor-pointer rounded-sm bg-theme-green-400 py-3.75 text-[0.9375rem] font-medium tracking-wider text-white uppercase shadow-theme-button"
