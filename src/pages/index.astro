@@ -6,8 +6,8 @@ import MainLayout from "@/layouts/MainLayout.astro";
   title="Frontend Mentor | Intro Component Signup Form"
   description="An intro component signup form challenge from Frontend Mentor."
 >
-  <main class="px-8 py-23 text-center text-white">
-    <section class="flex flex-col md:flex-row">
+  <main class="px-6 py-23 text-center text-white">
+    <section class="mx-auto flex max-w-112.5 flex-col lg:max-w-full lg:flex-row">
       <div class="mb-15.5 space-y-5.5">
         <h1 class="text-[27px] leading-9 font-bold">Learn to code by watching others</h1>
         <p class="leading-6.5">
@@ -22,28 +22,64 @@ import MainLayout from "@/layouts/MainLayout.astro";
           <span class="font-semibold">Try it free 7 days</span>
           <span class="text-white/75"> then $20/mo. thereafter</span>
         </div>
-        <form class="rounded-xl bg-white p-4 text-theme-gray-900 shadow-theme-container" novalidate>
-          <div>
-            <label for="first-name" class="sr-only">First Name</label>
-            <input type="text" name="first-name" id="first-name" placeholder="First Name" />
+        <form
+          class="rounded-xl bg-white p-6.5 text-theme-gray-900 shadow-theme-container"
+          novalidate
+        >
+          <div class="mb-3 flex flex-col gap-y-4">
+            <div>
+              <label for="first-name" class="sr-only">First Name</label>
+              <input
+                type="text"
+                name="first-name"
+                id="first-name"
+                placeholder="First Name"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[14px] placeholder:font-semibold placeholder:text-theme-gray-900/75"
+              />
+            </div>
+            <div>
+              <label for="last-name" class="sr-only">Last Name</label>
+              <input
+                type="text"
+                name="last-name"
+                id="last-name"
+                placeholder="Last Name"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[14px] placeholder:font-semibold placeholder:text-theme-gray-900/75"
+              />
+            </div>
+            <div>
+              <label for="email" class="sr-only">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Email Address"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[14px] placeholder:font-semibold placeholder:text-theme-gray-900/75"
+              />
+            </div>
+            <div>
+              <label for="password" class="sr-only">Password</label>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Password"
+                class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-[14px] placeholder:font-semibold placeholder:text-theme-gray-900/75"
+              />
+            </div>
+            <button
+              type="submit"
+              class="rounded-sm bg-theme-green-400 py-3.75 text-[15px] font-medium tracking-wider text-white uppercase shadow-theme-button"
+              >Claim your free trial</button
+            >
           </div>
-          <div>
-            <label for="last-name" class="sr-only">Last Name</label>
-            <input type="text" name="last-name" id="last-name" placeholder="Last Name" />
-          </div>
-          <div>
-            <label for="email" class="sr-only">Email Address</label>
-            <input type="email" name="email" id="email" placeholder="Email Address" />
-          </div>
-          <div>
-            <label for="password" class="sr-only">Password</label>
-            <input type="password" name="password" id="password" placeholder="Password" />
-          </div>
-          <button type="submit">Claim your free trial</button>
+          <p class="mx-auto max-w-7/8 text-[11px] leading-5 text-theme-purple-350">
+            By clicking the button, you are agreeing to our <a
+              href="/"
+              class="cursor-pointer font-semibold text-theme-red-400">Terms and Services</a
+            >
+          </p>
         </form>
-        <p>
-          Claim your free trial By clicking the button, you are agreeing to our Terms and Services
-        </p>
       </div>
     </section>
   </main>
