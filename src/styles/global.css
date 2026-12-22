@@ -17,4 +17,8 @@
   /* --Neutral */
   --color-theme-gray-900: hsl(249, 10%, 26%);
   --color-theme-purple-350: hsl(246, 25%, 77%);
+
+  /* -------Shadows------- */
+
+  --shadow-theme-container: 0 8px 0 rgba(0, 0, 0, 0.15);
 }
