@@ -8,7 +8,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 >
   <main class="px-6 py-23 text-center text-white xl:px-40 xl:py-30 xl:text-left">
     <section class="mx-auto flex max-w-150 flex-col xl:max-w-278 xl:flex-row xl:gap-x-3">
-      <div class="mb-15.5 space-y-5.5 xl:flex xl:max-w-140 xl:flex-col xl:justify-center">
+      <div class="mb-15.5 space-y-5.5 xl:mb-0 xl:flex xl:max-w-140 xl:flex-col xl:justify-center">
         <h1 class="text-[27px] leading-9 font-bold xl:text-5xl xl:leading-14">
           Learn to code by watching others
         </h1>
@@ -25,10 +25,10 @@ import MainLayout from "@/layouts/MainLayout.astro";
           <span class="text-white/75"> then $20/mo. thereafter</span>
         </div>
         <form
-          class="rounded-xl bg-white p-6.5 text-theme-gray-900 shadow-theme-container"
+          class="rounded-xl bg-white p-6.5 text-theme-gray-900 shadow-theme-container xl:p-10"
           novalidate
         >
-          <div class="mb-3 flex flex-col gap-y-4">
+          <div class="mb-3 flex flex-col gap-y-4 xl:mb-4 xl:gap-y-5">
             <div>
               <label for="first-name" class="sr-only">First Name</label>
               <input
