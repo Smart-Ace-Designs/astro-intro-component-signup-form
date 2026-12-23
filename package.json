@@ -15,6 +15,7 @@
     "@astrojs/netlify": "^8.2.15",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "sweetalert2": "^11.26.28",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

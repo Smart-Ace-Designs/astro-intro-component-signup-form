@@ -50,46 +50,62 @@ import FormInput from "@/components/FormInput.astro";
 
 <script>
   import { actions, isInputError } from "astro:actions";
+  import Swal from "sweetalert2";
 
-  const form = document.querySelector("form") as HTMLFormElement;
-  const fields = ["firstName", "lastName", "email", "password"] as const;
+  document.addEventListener("astro:page-load", () => {
+    const form = document.querySelector("form") as HTMLFormElement;
+    const fields = ["firstName", "lastName", "email", "password"] as const;
 
-  function renderFieldErrors(fieldErrors: Record<string, string[] | undefined> = {}) {
-    let firstInvalidInput: HTMLInputElement | null = null;
+    function renderFieldErrors(fieldErrors: Record<string, string[] | undefined> = {}) {
+      let firstInvalidInput: HTMLInputElement | null = null;
 
-    for (const name of fields) {
-      const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
-      const errorEl = document.getElementById(`${name}-error`);
-      const message = fieldErrors[name]?.join(", ") ?? "";
-      const hasError = Boolean(message);
+      for (const name of fields) {
+        const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+        const errorEl = document.getElementById(`${name}-error`);
+        const message = fieldErrors[name]?.join(", ") ?? "";
+        const hasError = Boolean(message);
 
-      if (errorEl) {
-        errorEl.textContent = message;
-        errorEl.hidden = !hasError;
-      }
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = !hasError;
+        }
 
-      if (input) {
-        input.setAttribute("aria-invalid", String(hasError));
-        if (hasError && !firstInvalidInput) {
-          firstInvalidInput = input;
+        if (input) {
+          input.setAttribute("aria-invalid", String(hasError));
+          if (hasError && !firstInvalidInput) {
+            firstInvalidInput = input;
+          }
         }
       }
+
+      firstInvalidInput?.focus();
     }
 
-    firstInvalidInput?.focus();
-  }
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
+      const formData = new FormData(form);
+      const { error, data } = await actions.register(formData);
 
-    const formData = new FormData(form);
-    const { error } = await actions.register(formData);
-
-    if (isInputError(error)) {
-      renderFieldErrors(error.fields);
-    } else {
-      renderFieldErrors();
-      form.reset();
-    }
+      if (isInputError(error)) {
+        renderFieldErrors(error.fields);
+      } else {
+        renderFieldErrors();
+        form.reset();
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        Swal.fire({
+          title: "Thank you!",
+          text: `A free trial has been setup for ${data?.email}`,
+          icon: "success",
+          buttonsStyling: false,
+          customClass: {
+            confirmButton:
+              "cursor-pointer rounded-sm px-6 py-3 shadow-lg outline-2 transition-colors duration-300 bg-theme-purple-700 text-white hover:bg-white hover:text-theme-purple-700 outline-theme-purple-700 mb-6",
+          },
+        });
+      }
+    });
   });
 </script>
