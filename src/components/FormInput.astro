@@ -1,4 +1,6 @@
 ---
+import ErrorIcon from "@/assets/icon-error.svg";
+
 interface Props {
   id: string;
   name: string;
@@ -12,19 +14,20 @@ const { id, name, label, type = "text", placeholder } = Astro.props;
 
 <div>
   <label for={id} class="sr-only">{label}</label>
-  <input
-    {id}
-    {name}
-    {type}
-    {placeholder}
-    aria-describedby={`${id}-error`}
-    required
-    class="w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
-  />
-  <p
-    id={`${id}-error`}
-    class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic"
-    hidden
-  >
-  </p>
+  <div class="relative">
+    <input
+      {id}
+      {name}
+      {type}
+      {placeholder}
+      aria-describedby={`${id}-error`}
+      required
+      class="peer w-full rounded-sm border border-theme-gray-900/20 py-3.75 pl-4 text-sm font-semibold text-theme-gray-900 placeholder:text-sm placeholder:font-semibold placeholder:text-theme-gray-900/75 focus:border-theme-gray-900 focus:outline-none aria-invalid:border-2 aria-invalid:border-theme-red-400 aria-invalid:pr-14 aria-invalid:text-theme-red-400 aria-invalid:focus:border-theme-red-400 xl:pl-10"
+    />
+    <ErrorIcon
+      id={`${id}-icon`}
+      class="pointer-events-none absolute top-1/2 right-6 hidden -translate-y-1/2 peer-aria-invalid:block"
+    />
+  </div>
+  <p id={`${id}-error`} class="mt-1 text-right text-[0.6875rem] font-medium text-theme-red-400 italic" hidden></p>
 </div>
